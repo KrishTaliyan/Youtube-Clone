@@ -8,7 +8,15 @@ function Navbar() {
 
   const handleSearch = () => {
     if (search.trim() !== "") {
+
+      // Save search history
+      let history = JSON.parse(localStorage.getItem("searchHistory")) || [];
+      history.unshift(search);
+      history = [...new Set(history)].slice(0, 10); // unique + max 10
+      localStorage.setItem("searchHistory", JSON.stringify(history));
+
       navigate(`/?search=${search}`);
+      setSearch("");
     }
   };
 

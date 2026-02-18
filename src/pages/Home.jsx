@@ -4,18 +4,18 @@ import { useLocation } from "react-router-dom";
 import StreamerCard from "../components/StreamerCard";
 
 function Home() {
-
+ 
   const [videos, setVideos] = useState([]);
   const [nextPageToken, setNextPageToken] = useState("");
   const [prevPageToken, setPrevPageToken] = useState("");
 
   const location = useLocation();
 
-  // URL se search term
+  //URL se search term nikalna hein
   const query = new URLSearchParams(location.search);
   const searchTerm = query.get("search") || "react js";
 
-  // Fetch videos function
+  // Video Nikalne
   const fetchVideos = async (pageToken = "") => {
     try {
       const res = await axios.get(
@@ -55,7 +55,7 @@ function Home() {
       <h1 className="text-xl font-semibold mb-6">
         Results for: {searchTerm}
       </h1>
-
+           
       {/* Video Grid */}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
         {videos.map((video) => (

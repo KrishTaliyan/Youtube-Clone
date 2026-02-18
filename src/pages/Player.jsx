@@ -4,6 +4,16 @@ function Player() {
 
   const { id } = useParams();
 
+  // Save watch history
+  const saveWatchHistory = () => {
+    let history = JSON.parse(localStorage.getItem("watchHistory")) || [];
+    history.unshift(id);
+    history = [...new Set(history)].slice(0, 20);
+    localStorage.setItem("watchHistory", JSON.stringify(history));
+  };
+
+  saveWatchHistory();
+
   return (
     <div className="p-4">
 
